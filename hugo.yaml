@@ -1,0 +1,73 @@
+baseURL: https://odyhibit.com/
+locale: en-US
+title: Odyhibit
+theme: PaperMod
+
+enableRobotsTXT: true
+enableGitInfo: false
+buildDrafts: false
+buildFuture: false
+
+pagination:
+  pagerSize: 10
+
+minify:
+  disableXML: true
+  minifyOutput: true
+
+taxonomies:
+  tag: tags
+  category: categories
+  series: series            # multi-part posts,
+
+outputs:
+  home: [HTML, RSS, JSON]   # JSON powers the search page
+
+params:
+  env: production
+  title: Odyhibit
+  description: "Projects, write-ups, and notes on things I've built."
+  author: Josh Bloom          
+  defaultTheme: auto        # follows the visitor's light/dark preference
+  mainSections: [projects, posts]   # what shows up on the home page
+
+  ShowReadingTime: true
+  ShowCodeCopyButtons: true
+  ShowBreadCrumbs: true
+  ShowPostNavLinks: true
+  ShowToc: false            # turn on per page with `ShowToc: true`
+  ShowShareButtons: false
+  hideFooter: false
+
+  homeInfoParams:
+    Title: "Hi, I'm Odyhibit 👋"
+    Content: >
+      I build things: embedded hardware, security tools, and software that
+      scratches an itch. This site collects my projects and the write-ups
+      behind them.
+
+  socialIcons:              # TODO: fill in your real links
+    - name: github
+      url: "https://github.com/Odyhibit/"
+    - name: linkedin
+      url: "https://www.linkedin.com/in/josh-bloom-09989397/"
+    - name: rss
+      url: "/index.xml"
+
+  fuseOpts:
+    keys: [title, permalink, summary, content]
+
+menu:
+  main:
+    - { identifier: projects, name: Projects, url: /projects/, weight: 10 }
+    - { identifier: posts,    name: Posts,    url: /posts/,    weight: 20 }
+    - { identifier: tags,     name: Tags,     url: /tags/,     weight: 30 }
+    - { identifier: about,    name: About,    url: /about/,    weight: 40 }
+    - { identifier: search,   name: Search,   url: /search/,   weight: 50 }
+
+markup:
+  highlight:
+    noClasses: false
+  goldmark:
+    renderer:
+      unsafe: true          # allow raw HTML in Markdown (e.g. embeds)

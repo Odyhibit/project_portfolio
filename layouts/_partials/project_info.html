@@ -1,0 +1,16 @@
+{{- /* Tech stack + links for project pages. Driven by `tech`, `repo`, `demo` front matter. */ -}}
+{{- if or .Params.tech .Params.repo .Params.demo }}
+<div class="project-info">
+  {{- with .Params.tech }}
+  <ul class="tech-list">
+    {{- range . }}<li>{{ . }}</li>{{ end }}
+  </ul>
+  {{- end }}
+  {{- if or .Params.repo .Params.demo }}
+  <div class="project-links">
+    {{- with .Params.repo }}<a href="{{ . }}" target="_blank" rel="noopener">Source code ↗</a>{{ end }}
+    {{- with .Params.demo }}<a href="{{ . }}" target="_blank" rel="noopener">Demo ↗</a>{{ end }}
+  </div>
+  {{- end }}
+</div>
+{{- end }}

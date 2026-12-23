@@ -1,0 +1,34 @@
+{{- /*
+  Series navigation. A page joins a series with front matter:
+    series: ["How QR Codes Work"]
+    weight: 3        # its part number; parts are listed in weight order
+  Call with (dict "page" . "where" "top") for the parts list under the title,
+  or (dict "page" . "where" "bottom") for previous/next links at the end.
+*/ -}}
+{{- $page := .page }}
+{{- range $page.GetTerms "series" }}
+  {{- $term := . }}
+  {{- $parts := $term.Pages.ByWeight }}
+  {{- $i := -1 }}
+  {{- range $n, $p := $parts }}{{ if eq $p $page }}{{ $i = $n }}{{ end }}{{ end }}
+  {{- if eq $.where "top" }}
+  <details class="series-box">
+    <summary>Part {{ add $i 1 }} of {{ len $parts }} in the series <strong>{{ $term.LinkTitle }}</strong></summary>
+    <ol>
+      {{- range $parts }}
+      <li>{{ if eq . $page }}<span class="series-current">{{ .LinkTitle }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</li>
+      {{- end }}
+    </ol>
+    <a class="series-all" href="{{ $term.RelPermalink }}">See the whole series →</a>
+  </details>
+  {{- else }}
+  <nav class="series-nav">
+    {{- if gt $i 0 }}{{ with index $parts (sub $i 1) }}
+    <a class="series-prev" href="{{ .RelPermalink }}"><span>← Previous in {{ $term.LinkTitle }}</span><br>{{ .LinkTitle }}</a>
+    {{- end }}{{ end }}
+    {{- if lt (add $i 1) (len $parts) }}{{ with index $parts (add $i 1) }}
+    <a class="series-next" href="{{ .RelPermalink }}"><span>Next in {{ $term.LinkTitle }} →</span><br>{{ .LinkTitle }}</a>
+    {{- end }}{{ end }}
+  </nav>
+  {{- end }}
+{{- end }}
